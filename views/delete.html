@@ -1,0 +1,8 @@
+<a class="back" href="/thread/{{threadId}}#p{{no}}">スレッドへ戻る</a>
+<h1>投稿を削除しますか？</h1>
+<blockquote class="body">{{excerpt}}</blockquote>
+<form class="post-form" method="post">
+{{#error}}<p class="error" role="alert">{{error}}</p>{{/error}}
+<label>削除キー <small>投稿したときに決めたもの</small><input type="password" name="key" required maxlength="{{limit_key}}" autocomplete="off"></label>
+<button class="danger">削除する</button>
+</form>

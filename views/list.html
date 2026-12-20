@@ -1,0 +1,25 @@
+<div class="head">
+<h1>{{#q}}「{{q}}」の検索結果 {{total}}件{{/q}}{{^q}}スレッド一覧{{/q}}</h1>
+<a class="button" href="/new">スレッドを立てる</a>
+</div>
+{{#hasThreads}}
+<ul class="threads">
+{{#threads}}
+<li><a href="/thread/{{id}}">
+<span class="count"><b>{{replies}}</b>返信</span>
+<span class="summary"><strong>{{title}}</strong><span class="excerpt">{{excerpt}}</span></span>
+<time datetime="{{iso}}">{{date}}</time>
+</a></li>
+{{/threads}}
+</ul>
+{{/hasThreads}}
+{{^hasThreads}}
+<p class="empty">{{#q}}見つかりませんでした。別のキーワードを試してください。{{/q}}{{^q}}まだスレッドがありません。最初の話題を書いてみましょう。{{/q}}</p>
+{{/hasThreads}}
+{{#hasPager}}
+<nav class="pager" aria-label="ページ">
+{{#prev}}<a href="{{prev}}">前へ</a>{{/prev}}
+<span>{{page}} / {{pages}}</span>
+{{#next}}<a href="{{next}}">次へ</a>{{/next}}
+</nav>
+{{/hasPager}}

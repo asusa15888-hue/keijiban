@@ -1,0 +1,11 @@
+<form class="post-form" method="post" action="{{action}}">
+{{#error}}<p class="error" role="alert">{{error}}</p>{{/error}}
+{{#isNew}}<label>タイトル<input name="title" required maxlength="{{limit_title}}" value="{{v_title}}"></label>{{/isNew}}
+<label>本文<textarea name="body" id="body" rows="6" required maxlength="{{limit_body}}">{{v_body}}</textarea></label>
+<div class="pair">
+<label>名前 <small>空欄なら「名無しさん」</small><input name="name" maxlength="{{limit_name}}" value="{{v_name}}" autocomplete="nickname"></label>
+<label>削除キー <small>あとで自分の投稿を消すとき用</small><input type="password" name="key" maxlength="{{limit_key}}" autocomplete="new-password"></label>
+</div>
+<div class="trap" aria-hidden="true"><label>入力しないでください<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<button>{{#isNew}}スレッドを立てる{{/isNew}}{{^isNew}}返信する{{/isNew}}</button>
+</form>

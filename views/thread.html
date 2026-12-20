@@ -1,0 +1,27 @@
+<a class="back" href="/">一覧へ戻る</a>
+<h1>{{title}}</h1>
+<ol class="posts">
+{{#posts}}
+{{#deleted}}
+<li id="p{{no}}" class="deleted"><span class="no">{{no}}</span> この投稿は削除されました</li>
+{{/deleted}}
+{{^deleted}}
+<li id="p{{no}}">
+<div class="meta">
+<span class="no">{{no}}</span><b>{{name}}</b><time datetime="{{iso}}">{{date}}</time>
+<span class="acts"><a href="/thread/{{threadId}}?re={{no}}#body">返信</a><a href="/thread/{{threadId}}/delete/{{no}}">削除</a></span>
+</div>
+<div class="body">{{{bodyHtml}}}</div>
+</li>
+{{/deleted}}
+{{/posts}}
+</ol>
+<section id="reply">
+<h2>返信を書く</h2>
+{{#full}}
+<p class="empty">投稿が{{maxPosts}}件に達したため、返信できません。新しいスレッドを立ててください。</p>
+{{/full}}
+{{^full}}
+{{> form}}
+{{/full}}
+</section>
