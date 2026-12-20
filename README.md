@@ -44,3 +44,21 @@ HTMLは `views` フォルダ、見た目は `public/style.css` にあります�
 | `error.html` | エラー表示 |
 
 `{{title}}` のような二重の波かっこは、値が入る場所や条件の目印です。文言は自由に変えられますが、目印と、入力欄の `name="…"` は残してください。`{{{bodyHtml}}}` と `{{{content}}}` 以外に三重の波かっこは使わないでください(投稿に書かれたHTMLが動いてしまいます)。
+
+## インターネット公開版(GitHub Pages + Supabase)
+`docs` フォルダが公開用の画面、`supabase/setup.sql` が投稿を保存するデータベースの設定です。社内用の掲示板とは投稿を共有しません。
+
+### つなぎ方
+1. Supabaseで掲示板専用の新しいプロジェクトを作り、SQL Editorで `supabase/setup.sql` の全文を1回実行します。
+2. `docs/config.js` に Project URL と Publishable key を書きます。**Secret key と service_role は書かないでください。**
+
+### 管理(Supabaseの Table Editor で、スキーマを `board` に切り替える)
+| したいこと | 操作 |
+|---|---|
+| 通報を確認 | `reports` を見る。`thread_id` と `no` が対象の投稿 |
+| 投稿を隠す | `posts` の `hidden` を `true` にする |
+| スレッドごと隠す | `threads` の `hidden` を `true` にする |
+| 書き込みを禁止 | `posts` の `visitor` の値を、`bans` の `visitor` に追加する |
+| 使えない言葉を登録 | `ng_words` に追加する |
+
+無料プランのプロジェクトは、しばらく使われないと自動で停止し、その間は掲示板を表示できません。

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>みんなの掲示板</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="config.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="#/">みんなの掲示板</a>
+<form class="search" id="search" role="search">
+<input type="search" name="q" maxlength="100" placeholder="キーワードで探す" aria-label="スレッドを検索">
+<button class="quiet">検索</button>
+</form>
+</div></header>
+<main class="wrap">
+<noscript><p class="empty">この掲示板を見るには、JavaScriptを有効にしてください。</p></noscript>
+<p class="empty" id="status" role="status" hidden></p>
+
+<section data-view="list" hidden>
+<div class="head"><h1 id="list-title">スレッド一覧</h1><a class="button" href="#/new">スレッドを立てる</a></div>
+<ul class="threads" id="threads"></ul>
+<p class="empty" id="none" hidden></p>
+<nav class="pager" id="pager" aria-label="ページ"></nav>
+</section>
+
+<section data-view="thread" hidden>
+<a class="back" href="#/">一覧へ戻る</a>
+<h1 id="title"></h1>
+<ol class="posts" id="posts"></ol>
+<h2>返信を書く</h2>
+<div id="reply-slot"></div>
+</section>
+
+<section data-view="new" hidden>
+<a class="back" href="#/">一覧へ戻る</a>
+<h1>スレッドを立てる</h1>
+<div id="new-slot"></div>
+</section>
+
+<section data-view="delete" hidden>
+<a class="back" data-to-thread>スレッドへ戻る</a>
+<h1>投稿を削除しますか？</h1>
+<form class="post-form" id="delete-form">
+<p class="error" role="alert" hidden></p>
+<label>削除キー <small>投稿したときに決めたもの</small><input type="password" name="key" required maxlength="64" autocomplete="off"></label>
+<button class="danger">削除する</button>
+</form>
+</section>
+
+<section data-view="report" hidden>
+<a class="back" data-to-thread>スレッドへ戻る</a>
+<h1>投稿を管理者に通報する</h1>
+<form class="post-form" id="report-form">
+<p class="error" role="alert" hidden></p>
+<label>通報する理由<textarea name="reason" rows="4" required maxlength="500"></textarea></label>
+<button>通報する</button>
+</form>
+</section>
+
+<section data-view="about" hidden>
+<a class="back" href="#/">一覧へ戻る</a>
+<h1>ルールと個人情報の扱い</h1>
+<div class="empty about">
+<h2>してはいけないこと</h2>
+<p>中傷、差別、脅し、宣伝の繰り返し、他人の個人情報や著作物の無断掲載、法律に反する書き込みはしないでください。管理者が予告なく削除したり、書き込みを制限したりすることがあります。</p>
+<h2>公開される内容</h2>
+<p>投稿は誰でも見られます。氏名、住所、連絡先、患者さんの情報など、個人がわかる内容は書かないでください。</p>
+<h2>投稿を消すには</h2>
+<p>投稿したときに決めた削除キーで消せます。キーを決めていない、または忘れた場合は、その投稿の「通報」から削除を依頼してください。</p>
+<h2>保存する情報</h2>
+<p>投稿と通報の内容のほか、荒らしを防ぐため、接続元のIPアドレスを元に戻せない形に変換して最長90日保存します。データの保存にはSupabase、ページの表示にはGitHub Pagesを使っており、各社のサーバーにはアクセスの記録が残ることがあります。</p>
+</div>
+</section>
+</main>
+<footer class="wrap"><a href="#/about">ルールと個人情報の扱い</a></footer>
+
+<template id="post-form">
+<form class="post-form">
+<p class="error" role="alert" hidden></p>
+<label data-title>タイトル<input name="title" required maxlength="80"></label>
+<label>本文<textarea name="body" rows="6" required maxlength="2000"></textarea></label>
+<div class="pair">
+<label>名前 <small>空欄なら「名無しさん」</small><input name="name" maxlength="30" autocomplete="nickname"></label>
+<label>削除キー <small>あとで自分の投稿を消すとき用</small><input type="password" name="key" maxlength="64" autocomplete="new-password"></label>
+</div>
+<button></button>
+</form>
+</template>
+</body>
+</html>
